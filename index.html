@@ -1,0 +1,160 @@
+<html>
+<head>
+<title>Animal Race</title>
+<style>
+body {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Buttons */
+button {
+    margin: 15px;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+}
+button:hover {
+    background: darkorange;
+}
+
+/* Race Track */
+.race-track {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    top: 200px;
+}
+
+/* Animals */
+.runner {
+    position: absolute;
+    bottom: 0;
+    animation: run 6s linear;
+    animation-play-state: paused; /* start paused */
+}
+.runner1 {
+    width: 22%;
+    animation-duration: 8s;
+}
+.runner2 {
+    width: 11%;
+    animation-duration: 6s;
+}
+
+/* Animation Path */
+@keyframes run {
+    from { left: -25%; }
+    to { left: 100%; }
+}
+
+/* Congratulations Popup */
+#congrats {
+    display: none;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 215, 0, 0.95);
+    padding: 25px 40px;
+    border-radius: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+}
+#congrats img {
+    width: 80px;
+    display: block;
+    margin: 15px auto 0;
+}
+
+/* Moral Message */
+#moral {
+    display: none;
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: darkblue;
+}
+</style>
+</head>
+<body background="animationbg.jpg">
+
+<!-- Background Audio -->
+<audio id="bg-audio" loop>
+  <source src="race_audio.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Controls -->
+<div>
+  <button id="music-btn">🎶 Play Music</button>
+  <button id="race-btn">🏁 Start Animals</button>
+</div>
+
+<!-- Race Track -->
+<div class="race-track">
+  <!-- Assume dog is runner2 -->
+  <img src="animationb.gif" class="runner runner1">
+  <img src="animationa.gif" class="runner runner2" id="dog">
+</div>
+
+<!-- Congrats + Moral -->
+<div id="congrats">
+  🎉 Congratulations Dog! 🐶  
+  <img src="gift.png" alt="Gift">
+  <div id="moral">✨ Moral: Don't underestimate others. ✨</div>
+</div>
+
+<script>
+// Play Music Button
+document.getElementById("music-btn").addEventListener("click", function() {
+    var audio = document.getElementById("bg-audio");
+    if (audio.paused) {
+        audio.play();
+        this.innerText = "🔇 Stop Music";
+    } else {
+        audio.pause();
+        this.innerText = "🎶 Play Music";
+    }
+});
+
+// Start Animals Button
+document.getElementById("race-btn").addEventListener("click", function() {
+    var runners = document.querySelectorAll(".runner");
+    runners.forEach(runner => {
+        runner.style.animationPlayState = "running";
+    });
+    this.disabled = true;
+});
+
+// Show Congratulations when Dog finishes race
+var dog = document.getElementById("dog");
+dog.addEventListener("animationend", function() {
+    var congratsBox = document.getElementById("congrats");
+    var moralBox = document.getElementById("moral");
+
+    congratsBox.style.display = "block";
+
+    // Show moral after 2 seconds
+    setTimeout(function() {
+        moralBox.style.display = "block";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>
